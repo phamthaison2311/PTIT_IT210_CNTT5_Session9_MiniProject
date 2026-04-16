@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>IT LAB - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root { --ptit-red: #d32f2f; }
+        body { background-color: #f8f9fa; }
+        .navbar { background-color: #212529; }
+        .nav-tabs .nav-link.active { color: var(--ptit-red); font-weight: bold; border-bottom: 3px solid var(--ptit-red); }
+        .nav-link { color: #555; }
+        .card-stats { border-left: 4px solid var(--ptit-red); }
+        .table-container { background: white; padding: 20px; border-radius: 10px; shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .status-pending { color: #f39c12; font-weight: bold; }
+        .status-approved { color: #27ae60; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">PTIT IT LAB - QUẢN TRỊ</a>
+        <div class="d-flex align-items-center">
+            <span class="text-light me-3 small">Admin: <b th:text="${session.username}">admin_son</b></span>
+            <a th:href="@{/loans/logout}" class="btn btn-outline-light btn-sm">Đăng xuất</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card card-stats shadow-sm p-3">
+                <small class="text-muted fw-bold">TỔNG THIẾT BỊ</small>
+                <h3 class="fw-bold">24</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-stats shadow-sm p-3" style="border-left-color: #f39c12;">
+                <small class="text-muted fw-bold">YÊU CẦU ĐANG CHỜ</small>
+                <h3 class="fw-bold text-warning">05</h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-stats shadow-sm p-3" style="border-left-color: #27ae60;">
+                <small class="text-muted fw-bold">ĐÃ PHÊ DUYỆT</small>
+                <h3 class="fw-bold text-success">12</h3>
+            </div>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" id="devices-tab" data-bs-toggle="tab" data-bs-target="#devices" type="button">
+                <i class="bi bi-cpu"></i> REQ-A01: Quản lý thiết bị
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" id="requests-tab" data-bs-toggle="tab" data-bs-target="#requests" type="button">
+                <i class="bi bi-file-earmark-text"></i> REQ-A02: Danh sách yêu cầu
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="adminTabsContent">
+
+        <div class="tab-pane fade show active" id="devices" role="tabpanel">
+            <div class="table-container shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold">Danh sách thiết bị trong kho</h5>
+                    <button class="btn btn-danger btn-sm"><i class="bi bi-plus-lg"></i> Thêm thiết bị mới</button>
+                </div>
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên thiết bị</th>
+                        <th>Loại</th>
+                        <th>Số lượng kho</th>
+                        <th>Trạng thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="fw-bold">Phòng Lab 402-A2</td>
+                        <td>Phòng Lab</td>
+                        <td>1</td>
+                        <td><span class="badge bg-success">Sẵn sàng</span></td>
+                        <td>
+                            <button class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="fw-bold">Laptop MSI Bravo 15</td>
+                        <td>Thiết bị</td>
+                        <td>3</td>
+                        <td><span class="badge bg-success">Sẵn sàng</span></td>
+                        <td>
+                            <button class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="requests" role="tabpanel">
+            <div class="table-container shadow-sm">
+                <h5 class="fw-bold mb-3">Yêu cầu mượn thiết bị mới nhất</h5>
+                <table class="table table-bordered align-middle">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>Mã SV</th>
+                        <th>Sinh viên</th>
+                        <th>Thiết bị</th>
+                        <th>Ngày mượn</th>
+                        <th>Ngày trả</th>
+                        <th>Trạng thái</th>
+                        <th>Xử lý</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>B24DTCN001</td>
+                        <td>Nguyễn Văn A</td>
+                        <td>Laptop MSI (ID: 2)</td>
+                        <td>16/04/2026</td>
+                        <td>20/04/2026</td>
+                        <td><span class="status-pending">Chờ duyệt</span></td>
+                        <td>
+                            <button class="btn btn-success btn-sm">Duyệt</button>
+                            <button class="btn btn-danger btn-sm">Từ chối</button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

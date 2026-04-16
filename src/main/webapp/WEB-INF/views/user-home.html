@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>IT LAB - Đăng Ký Mượn</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --ptit-red: #d32f2f; }
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Arial, sans-serif; }
+
+        /* Thanh Header */
+        .navbar { background-color: #212529; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .navbar-brand { font-weight: 800; letter-spacing: 1px; color: white !important; }
+
+        .main-container { max-width: 1200px; margin: 30px auto; display: flex; gap: 25px; align-items: flex-start; }
+
+        /* Cột trái: Danh mục */
+        .left-panel { flex: 7; background: white; padding: 25px; border-radius: 12px; shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .device-item { border: 1px solid #eee; padding: 15px; margin-bottom: 15px; border-radius: 10px; border-left: 6px solid var(--ptit-red); transition: 0.2s; }
+        .device-item:hover { transform: translateX(5px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+        /* Cột phải: Form */
+        .right-panel { flex: 5; background: white; padding: 30px; border-radius: 12px; shadow: 0 10px 30px rgba(0,0,0,0.1); position: sticky; top: 20px; }
+        .form-label { font-weight: 600; font-size: 0.85rem; color: #444; }
+        .btn-submit { background-color: var(--ptit-red); border: none; font-weight: bold; transition: 0.3s; }
+        .btn-submit:hover { background-color: #b71c1c; transform: translateY(-2px); }
+        .error-msg { color: #d32f2f; font-size: 0.75rem; font-weight: 500; margin-top: 3px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">IT IT LAB</a>
+        <div class="d-flex align-items-center">
+            <span class="text-light me-3 small">Xin chào, <b th:text="${session.username}">sinhvien</b></span>
+            <a th:href="@{/loans/logout}" class="btn btn-outline-light btn-sm fw-bold">ĐĂNG XUẤT</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container main-container">
+
+    <div class="left-panel shadow-sm">
+        <h4 class="fw-bold mb-4 text-dark border-bottom pb-2">Danh mục thiết bị & Phòng Lab</h4>
+
+        <div class="device-item">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-dark mb-1">Phòng Lab 402-A2 <span class="text-muted small">(ID: 1)</span></h5>
+                <span class="badge bg-success">Sẵn sàng</span>
+            </div>
+            <p class="text-muted small mb-0">Loại: Phòng thực hành chuyên sâu</p>
+        </div>
+
+        <div class="device-item">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-dark mb-1">Laptop MSI Bravo 15 <span class="text-muted small">(ID: 2)</span></h5>
+                <span class="badge bg-success">Còn 3 máy</span>
+            </div>
+            <p class="text-muted small mb-0">Cấu hình: Ryzen 5, RAM 16GB, RTX 3050</p>
+        </div>
+
+        <div class="device-item" style="border-left-color: #999; opacity: 0.7;">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold text-muted mb-1">Máy chiếu Epson <span class="text-muted small">(ID: 3)</span></h5>
+                <span class="badge bg-secondary">Hết hàng</span>
+            </div>
+            <p class="text-muted small mb-0">Trạng thái: Đang được bảo trì</p>
+        </div>
+    </div>
+
+    <div class="right-panel shadow">
+        <h4 class="text-center fw-bold mb-4" style="color: var(--ptit-red);">ĐĂNG KÝ MƯỢN</h4>
+
+        <form th:action="@{/loans/add}" th:object="${loanRequest}" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Loại thiết bị / Phòng:</label>
+                <select th:field="*{deviceId}" class="form-select shadow-sm" id="itemSelect" onchange="toggleLabLogic()">
+                    <option value="0">-- Chọn thiết bị muốn mượn --</option>
+                    <option value="1">Phòng Lab 402-A2</option>
+                    <option value="2">Laptop MSI Bravo 15</option>
+                </select>
+                <div class="error-msg" th:if="${#fields.hasErrors('deviceId')}" th:errors="*{deviceId}"></div>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Họ và tên sinh viên:</label>
+                    <input type="text" th:field="*{fullName}" class="form-control shadow-sm" placeholder="Nguyễn Văn A" />
+                    <div class="error-msg" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Mã sinh viên:</label>
+                    <input type="text" th:field="*{studentId}" class="form-control shadow-sm" placeholder="B24DTCN123" />
+                    <div class="error-msg" th:if="${#fields.hasErrors('studentId')}" th:errors="*{studentId}"></div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email liên hệ:</label>
+                <input type="email" th:field="*{email}" class="form-control shadow-sm" placeholder="sv@student.ptit.edu.vn" />
+                <div class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+
+            <div class="mb-3" id="quantityGroup">
+                <label class="form-label">Số lượng thiết bị:</label>
+                <input type="number" th:field="*{quantity}" class="form-control shadow-sm" id="qtyInput" min="1" />
+                <div class="error-msg" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Ngày nhận / Sử dụng:</label>
+                    <input type="date" th:field="*{borrowDate}" class="form-control shadow-sm" />
+                    <div class="error-msg" th:if="${#fields.hasErrors('borrowDate')}" th:errors="*{borrowDate}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Ngày dự kiến trả:</label>
+                    <input type="date" th:field="*{returnDate}" class="form-control shadow-sm" />
+                    <div class="error-msg" th:if="${#fields.hasErrors('returnDate')}" th:errors="*{returnDate}"></div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Lý do mượn:</label>
+                <textarea th:field="*{reason}" class="form-control shadow-sm" rows="3" placeholder="Mục đích sử dụng thiết bị..."></textarea>
+                <div class="error-msg" th:if="${#fields.hasErrors('reason')}" th:errors="*{reason}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-submit w-100 text-white py-2 shadow-sm">GỬI YÊU CẦU ĐĂNG KÝ</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+    function toggleLabLogic() {
+        const select = document.getElementById("itemSelect");
+        const qtyInput = document.getElementById("qtyInput");
+        const qtyGroup = document.getElementById("quantityGroup");
+
+        if (select.value == "1") { // ID 1 là Phòng Lab
+            qtyInput.value = 1;
+            qtyInput.readOnly = true;
+            qtyGroup.style.opacity = "0.6";
+        } else {
+            qtyInput.readOnly = false;
+            qtyGroup.style.opacity = "1";
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
