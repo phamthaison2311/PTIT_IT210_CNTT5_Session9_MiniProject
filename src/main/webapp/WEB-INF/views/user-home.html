@@ -31,7 +31,7 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
-        <a class="navbar-brand" href="#">IT IT LAB</a>
+        <a class="navbar-brand" href="#">IT LAB</a>
         <div class="d-flex align-items-center">
             <span class="text-light me-3 small">Xin chào, <b th:text="${session.username}">sinhvien</b></span>
             <a th:href="@{/loans/logout}" class="btn btn-outline-light btn-sm fw-bold">ĐĂNG XUẤT</a>
@@ -99,7 +99,7 @@
 
             <div class="mb-3">
                 <label class="form-label">Email liên hệ:</label>
-                <input type="email" th:field="*{email}" class="form-control shadow-sm" placeholder="sv@student.ptit.edu.vn" />
+                <input type="email" th:field="*{email}" class="form-control shadow-sm" placeholder="sv@gmail.com" />
                 <div class="error-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
             </div>
 
